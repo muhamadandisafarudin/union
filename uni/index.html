@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 24th Birthday Teh Uni! 💖</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-pink: #ffb7b2;
+            --dark-pink: #ff8b94;
+            --soft-purple: #e8dbfc;
+            --text-color: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #e8dbfc 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Container Handphone */
+        .phone-container {
+            width: 100%;
+            max-width: 412px; /* Ukuran standard smartphone */
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Animasi Balon Udara Lambat */
+        .floating-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 8s infinite linear;
+            opacity: 0.7;
+            zIndex: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.8rem;
+            color: #d1495b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #8b5e83;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        /* Frame Foto Utama */
+        .main-photo-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(45deg, var(--dark-pink), var(--soft-purple));
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            z-index: 2;
+        }
+
+        .main-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .badge-age {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #ff4d6d;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Surat Menyentuh Hati */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--dark-pink);
+            z-index: 2;
+        }
+
+        .letter-box p {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .letter-box p.highlight {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #d1495b;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Galeri Foto */
+        .gallery-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #8b5e83;
+            margin-bottom: 10px;
+            align-self: flex-start;
+            padding-left: 10px;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 30px;
+            z-index: 2;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+            height: 180px;
+        }
+
+        /* Tombol Interaktif */
+        .btn-interactive {
+            background: linear-gradient(45deg, #ff758f, #ff8b94);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            width: 85%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .btn-interactive:active {
+            transform: scale(0.95);
+        }
+
+        /* Pop up Pesan Lucu */
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            text-align: center;
+            z-index: 100;
+            width: 80%;
+            max-width: 320px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-message.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 99;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-btn {
+            background: #ff8b94;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            font-size: 0.75rem;
+            color: #a393bf;
+            margin-top: auto;
+            padding-top: 20px;
+            text-align: center;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <!-- Efek floating emoji otomatis via JS -->
+        
+        <!-- Header -->
+        <div class="header">
+            <p>🗓️ 17 Juni 2026</p>
+            <h1>Happy Birthday, Teh Uni! ✨</h1>
+        </div>
+
+        <!-- Foto Utama (Foto Berhijab Ungu Tua) -->
+        <div class="main-photo-wrapper" onclick="triggerConfetti()">
+            <img src="image/image.png" alt="Teh Uni" class="main-photo">
+            <div class="badge-age">24th 🎉</div>
+        </div>
+
+        <!-- Tombol Interaktif Utama -->
+        <button class="btn-interactive" onclick="bukaSurat()">Klik buat Adegan Spesial! 💌</button>
+
+        <!-- Surat Menyentuh Hati -->
+        <div class="letter-box">
+            <p class="highlight">Untuk Kakak Perempuan Satu-satunya di Hidupku...</p>
+            <p>
+                Teh Uni, selamat ulang tahun yang ke-24. Waktu berjalan begitu cepat ya teh... Sejak kecil, semenjak kepergian Ayah meninggalkan kita, teteh dipaksa keadaan untuk menjadi sosok yang kuat. Sebagai anak perempuan satu-satunya di keluarga kita, teteh adalah pelindung sekaligus rumah kedua bagiku.
+            </p>
+            <p>
+                Aku tahu perjuangan teteh nggak mudah, menggantikan senyuman yang hilang dan menopang pundak di saat kita rapuh. Di hari bahagia ini, aku cuma mau bilang kalau aku sangat, sangat menyayangi dan mencintai Teh Uni. Terima kasih sudah menjadi kakak terbaik yang dikirimkan Tuhan untukku.
+            </p>
+            <p class="highlight">Semoga Teteh Selalu Bahagia! 🧸🎈</p>
+        </div>
+
+        <!-- Galeri Foto Mini -->
+        <div class="gallery-title">Memori Kita 📸💖</div>
+        <div class="gallery-container">
+            <img src="image/mactha2.jpg" alt="Foto Teh Uni Cantik" class="gallery-item" onclick="viewImage(this.src, 'Cantik Banget Tetehku! 😍')">
+            <img src="image/union.jpg" alt="Teh Uni Hijab Putih" class="gallery-item" onclick="viewImage(this.src, 'Anggun dan Sholiha ✨')">
+            <img src="image/mactha.jpg" alt="Teh Uni Minum Matcha" class="gallery-item" onclick="viewImage(this.src, 'Pecinta Matcha ya? 🍵🤪')">
+            <img src="image/waktu kecil.jpg" alt="Foto Kecil Kita" class="gallery-item" onclick="viewImage(this.src, 'Waktu kita masih kecil bareng, gemes banget! 🥺❤️')">
+            <img src="image/8d10ab11-9b99-41b3-ae4d-4e46e4ff561d.jpg" alt="Foto Berdua" class="gallery-item wide" onclick="viewImage(this.src, 'Teteh dan Ade yang akan selalu kompak selamanya! 👩‍👦💕')">
+        </div>
+
+        <!-- Tombol Interaktif Kedua -->
+        <button class="btn-interactive" style="background: linear-gradient(45deg, #b5e2fa, #edafb8);" onclick="kasihDoa()">Kirim Pelukan & Doa Online ✨🤗</button>
+
+        <!-- Footer -->
+        <div class="footer">
+            Dibuat dengan seluruh rasa sayang oleh adikmu tercinta | 2026 💖
+        </div>
+    </div>
+
+    <!-- Struktur Pop-up Interaktif -->
+    <div class="popup-overlay" id="overlay" onclick="closePopup()"></div>
+    <div class="popup-message" id="popup">
+        <h3 id="popup-title" style="margin-bottom: 10px; font-family: 'Caveat', cursive; font-size: 1.8rem; color: #ff758f;"></h3>
+        <p id="popup-text" style="font-size: 0.95rem; line-height: 1.5;"></p>
+        <div id="popup-img-container"></div>
+        <button class="popup-btn" onclick="closePopup()">Tutup 🌸</button>
+    </div>
+
+    <!-- JavaScript untuk Interaksi dan Animasi -->
+    <script>
+        // Otomatis ledakkan confetti saat web pertama kali dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                triggerConfetti();
+            }, 1000);
+            createFloatingEmojis();
+        });
+
+        // Fungsi Ledakan Confetti (Efek Pesta)
+        function triggerConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffb7b2', '#ff8b94', '#e8dbfc', '#ffd166', '#4cc9f0']
+            });
+        }
+
+        // Membuat Animasi Emoji Terbang secara Acak di Background
+        function createFloatingEmojis() {
+            const emojis = ['🎈', '💖', '🎂', '🌸', '✨', '🧸', '👑', '🥳'];
+            const container = document.querySelector('.phone-container');
+            
+            for (let i = 0; i < 15; i++) {
+                const span = document.createElement('span');
+                span.classList.add('floating-emoji');
+                span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                span.style.left = Math.random() * 85 + '%';
+                span.style.top = Math.random() * 20 + 'vh';
+                span.style.animationDelay = Math.random() * 5 + 's';
+                span.style.fontSize = Math.random() * (28 - 18) + 18 + 'px';
+                container.appendChild(span);
+            }
+        }
+
+        // Fungsi Tombol Buka Surat
+        function bukaSurat() {
+            triggerConfetti();
+            showPopup("Kejutan Spesial! 🎉", "Teteh tahu nggak? Ayah di sana pasti tersenyum bangga melihat anak perempuan satu-satunya tumbuh menjadi wanita sehebat, secantik, dan sekuat Teh Uni sekarang. Jangan pernah merasa sendiri ya teh, ada adikmu di sini yang selalu mendukung dan menyayangimu! Love you to the moon and back! 🌙✨");
+        }
+
+        // Fungsi Tombol Doa
+        function kasihDoa() {
+            triggerConfetti();
+            showPopup("Aamiin Paling Serius... 🤲✨", "Semoga di usia 24 tahun ini, Teh Uni dilimpahkan kesehatan, didekatkan semua impiannya, dilancarkan rezekinya, dan selalu dalam lindungan Allah SWT. Bahagia terus ya teteh kesayanganku! 💖🌸");
+        }
+
+        // Fungsi Melihat Detail Foto Galeri
+        function viewImage(src, caption) {
+            const imgContainer = document.getElementById('popup-img-container');
+            imgContainer.innerHTML = `<img src="${src}" style="width:100%; max-height:200px; object-fit:cover; border-radius:10px; margin-top:10px; border:2px solid #ffb7b2;">`;
+            showPopup("Our Sweet Memory 📸", caption);
+        }
+
+        // Helper untuk Menampilkan Pop-up
+        function showPopup(title, text) {
+            document.getElementById('popup-title').innerText = title;
+            document.getElementById('popup-text').innerText = text;
+            document.getElementById('popup').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // Fungsi Menutup Pop-up
+        function closePopup() {
+            document.getElementById('popup').classList.add('active');
+            document.getElementById('popup').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            // Reset container gambar agar pop-up text lain tidak memunculkan gambar sebelumnya
+            document.getElementById('popup-img-container').innerHTML = "";
+        }
+    </script>
+</body>
+</html>
